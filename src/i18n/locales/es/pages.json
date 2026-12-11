@@ -59,6 +59,7 @@
     "title": "Mi trayectoria",
     "subtitle": "Una línea de tiempo de mi evolución como desarrollador.",
     "timelineLabel": "Línea de tiempo profesional y académica",
+    "scrollHint": "Desplaza para recorrer la branch",
     "current": "actual",
     "ongoing": "en curso",
     "tags": {

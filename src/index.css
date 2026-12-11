@@ -525,8 +525,48 @@
   }
 
   /* Trajectory section */
+  .trajectory-section {
+    @apply relative;
+  }
+
+  .trajectory-sticky-stage {
+    @apply relative;
+  }
+
+  @media (min-width: 1024px) {
+    .trajectory-section {
+      height: 245vh;
+    }
+
+    .trajectory-sticky-stage {
+      position: sticky;
+      top: 5rem;
+      min-height: calc(100svh - 5rem);
+      display: flex;
+      align-items: center;
+    }
+
+    .trajectory-container {
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+    }
+  }
+
+  .trajectory-panel {
+    @apply lg:px-10 lg:py-7;
+  }
+
+  .trajectory-header {
+    @apply flex items-start justify-between gap-6;
+  }
+
+  .trajectory-scroll-meta {
+    @apply shrink-0 flex-col items-end gap-1 rounded-xl bg-background/75 px-3.5 py-2.5;
+    border: 1px solid hsl(var(--border-surface));
+  }
+
   .trajectory-title {
-    @apply font-display text-4xl font-semibold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem];
+    @apply font-display text-4xl font-semibold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-[2.9rem];
   }
 
   .trajectory-title span {
@@ -534,7 +574,8 @@
   }
 
   .trajectory-desktop {
-    @apply relative mt-6 hidden h-[26rem] lg:block;
+    @apply relative mt-4 hidden lg:block;
+    height: clamp(20.5rem, 48vh, 24rem);
   }
 
   .trajectory-svg {
@@ -553,20 +594,67 @@
     stroke-linecap: round;
   }
 
+  .trajectory-commit-dot {
+    @apply absolute flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-card;
+    border: 2px solid hsl(var(--border-control));
+    transition:
+      border-color 220ms var(--ease-out),
+      background-color 220ms var(--ease-out),
+      transform 220ms var(--ease-out);
+  }
+
+  .trajectory-commit-dot-core {
+    @apply h-2 w-2 rounded-full bg-muted-foreground/40;
+    transition: background-color 220ms var(--ease-out);
+  }
+
+  .trajectory-commit-dot.is-reached {
+    border-color: hsl(var(--accent));
+    background-color: hsl(var(--background));
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+
+  .trajectory-commit-dot.is-reached .trajectory-commit-dot-core {
+    @apply bg-accent;
+  }
+
+  .trajectory-commit-dot.is-head {
+    @apply h-6 w-6;
+    border-width: 2px;
+  }
+
+  .trajectory-commit-dot.is-head.is-reached {
+    background-color: hsl(var(--accent) / 0.16);
+    box-shadow: 0 0 0 4px hsl(var(--accent) / 0.12);
+  }
+
+  .trajectory-commit-dot.is-head .trajectory-commit-dot-core {
+    @apply h-2.5 w-2.5;
+  }
+
   .trajectory-desktop-list {
     @apply relative z-10 h-full w-full;
   }
 
   .trajectory-node-card {
-    @apply absolute flex max-w-[19.5rem] items-start gap-3 rounded-xl border border-transparent bg-card/90 p-3 backdrop-blur-sm;
+    @apply absolute flex max-w-[16.5rem] items-start gap-3 rounded-xl border border-transparent bg-card/85 p-3 opacity-55 backdrop-blur-sm xl:max-w-[18.5rem];
     transition:
-      border-color 240ms var(--ease-out),
-      background-color 240ms var(--ease-out);
+      opacity 220ms var(--ease-out),
+      border-color 220ms var(--ease-out),
+      background-color 220ms var(--ease-out);
+  }
+
+  .trajectory-node-card.is-reached {
+    @apply opacity-100;
   }
 
   .trajectory-node-card.is-current {
     @apply bg-background/95 shadow-sm;
-    border-color: hsl(var(--accent) / 0.45);
+    border-color: hsl(var(--border-surface));
+  }
+
+  .trajectory-node-card.is-current.is-reached {
+    border-color: hsl(var(--accent) / 0.55);
   }
 
   .trajectory-icon-box {
@@ -1736,6 +1824,19 @@ html.ink-instant-flip *::after {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+  .trajectory-section {
+    height: auto !important;
+  }
+  .trajectory-sticky-stage {
+    position: static !important;
+    min-height: auto !important;
+  }
+  .trajectory-node-card {
+    opacity: 1 !important;
+  }
+  .trajectory-commit-dot.is-reached {
+    transform: translate(-50%, -50%) !important;
   }
   .route-content,
   [data-scroll-section],

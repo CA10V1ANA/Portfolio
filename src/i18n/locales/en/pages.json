@@ -59,6 +59,7 @@
     "title": "My journey",
     "subtitle": "A timeline of my evolution as a software developer.",
     "timelineLabel": "Professional and academic timeline",
+    "scrollHint": "Scroll to trace the branch",
     "current": "current",
     "ongoing": "in progress",
     "tags": {
