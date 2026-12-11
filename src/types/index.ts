@@ -7,6 +7,18 @@ export interface Technology {
   icon: IconType;
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption?: string;
+  /**
+   * Optional slot binding to place a capture next to a specific feature or
+   * decision inside the case study page (e.g. 'built-0', 'built-1', 'decision-0', 'decision-1').
+   * Leave omitted for the main cover image.
+   */
+  slot?: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -15,7 +27,7 @@ export interface Project {
   githubUrl?: string;
   demoUrl?: string;
   docsUrl?: string;
-  screenshots?: Array<{ src: string; alt: string }>;
+  screenshots?: ProjectScreenshot[];
   featured: boolean;
 }
 

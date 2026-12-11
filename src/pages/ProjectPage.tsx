@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { CATALOG_PROJECTS, PROJECTS, PROJECT_I18N_MAP } from '@/data/projects';
 import { PROJECT_PATH } from '@/lib/constants';
 import { ProjectVisual } from '@/components/shared/ProjectVisual';
+import { CaseMediaSlot } from '@/components/shared/CaseMediaSlot';
 
 interface CasePoint {
   title: string;
@@ -58,7 +59,7 @@ export function ProjectPage() {
     return (
       <section className="section-container page-section" aria-labelledby="missing-project-title">
         <Link className="case-back-link mb-8" to="/#projects">
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
           {tc('actions.backToProjects')}
         </Link>
         <p className="eyebrow">{tc('projects.label')}</p>
@@ -110,8 +111,12 @@ export function ProjectPage() {
     <section className="section-container page-section" aria-labelledby="project-title">
       <div className="case-shell">
         <div className="project-toolbar">
-          <Link className="case-back-link" to="/#projects">
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <Link
+            className="case-back-link"
+            to="/#projects"
+            state={{ focusSectionHeading: 'projects-title', jumpAt: Date.now() }}
+          >
+            <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
             {tc('actions.backToProjects')}
           </Link>
 
@@ -123,7 +128,7 @@ export function ProjectPage() {
 
             {hasCatalogNav && previous && next && (
               <div className="flex items-center gap-3">
-                <p className="font-mono text-xs text-muted-foreground">
+                <p className="font-mono text-xs tabular-nums text-muted-foreground">
                   {tc('projects.counter', {
                     current: String(catalogIndex + 1).padStart(2, '0'),
                     total: String(projects.length).padStart(2, '0'),
@@ -151,7 +156,7 @@ export function ProjectPage() {
         </div>
 
         <div className="case-hero-grid">
-          <div className="order-1">
+          <div className="order-1 min-w-0">
             <h1 id="project-title" className="case-hero-title">
               {titlePrefix ? (
                 <>
@@ -183,7 +188,7 @@ export function ProjectPage() {
                   rel="noopener noreferrer"
                 >
                   {tc('actions.viewProject')}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               )}
               {project.githubUrl && (
@@ -198,7 +203,7 @@ export function ProjectPage() {
                   rel="noopener noreferrer"
                 >
                   {tc('actions.viewCode')}
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               )}
               {project.docsUrl && (
@@ -209,14 +214,14 @@ export function ProjectPage() {
                   rel="noopener noreferrer"
                 >
                   {tc('actions.viewDocs')}
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               )}
             </div>
           </div>
 
           <div className="case-preview-wrap order-2">
-            <div className="case-preview-frame">
+            <div className="case-preview-frame" data-media-slot="cover">
               <div className="case-preview-chrome" aria-hidden="true">
                 <span className="h-2.5 w-2.5 rounded-full bg-border" />
                 <span className="h-2.5 w-2.5 rounded-full bg-border" />
@@ -230,87 +235,107 @@ export function ProjectPage() {
           </div>
         </div>
 
-        <div className="case-columns">
-          <div className="case-column">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-              {tc('projects.whatIBuilt')}
-            </h2>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">{builtIntro}</p>
-
-            {builtItems.length > 0 && (
-              <ul className="mt-7 space-y-5">
-                {builtItems.map((item, idx) => {
-                  const Icon = builtIcons[idx % builtIcons.length];
-                  return (
-                    <li key={item.title} className="flex items-start gap-4">
-                      <span className="case-point-icon" aria-hidden="true">
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <div>
-                        <h3 className="text-sm font-semibold text-foreground sm:text-base">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                          {item.description}
-                        </p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-
-            {problem && (
-              <p className="mt-7 rounded-lg border border-border bg-card/70 p-4 text-sm leading-6 text-muted-foreground">
-                <strong className="text-foreground">{tc('projects.problem')} </strong>
-                {problem}
+        <div className="case-reading-surface">
+          <div className="case-columns">
+            <div className="case-column">
+              <p className="eyebrow">01 / {tc('projects.whatIBuilt')}</p>
+              <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                {tc('projects.whatIBuilt')}
+              </h2>
+              <p className="mt-4 max-w-[60ch] text-base leading-7 text-muted-foreground">
+                {builtIntro}
               </p>
-            )}
-          </div>
 
-          <div className="case-column case-column-right">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-              {tc('projects.technicalDecisions')}
-            </h2>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">{decisionsIntro}</p>
+              {builtItems.length > 0 && (
+                <ul className="case-entry-list">
+                  {builtItems.map((item, idx) => {
+                    const Icon = builtIcons[idx % builtIcons.length];
+                    const slotId = `built-${idx}`;
+                    return (
+                      <li key={item.title} className="case-entry" data-media-slot={slotId}>
+                        <div className="flex items-start gap-4">
+                          <span className="case-point-icon" aria-hidden="true">
+                            <Icon className="h-5 w-5" />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <h3 className="text-base font-semibold leading-snug text-foreground">
+                              {item.title}
+                            </h3>
+                            <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                              {item.description}
+                            </p>
+                          </div>
+                        </div>
+                        <CaseMediaSlot project={project} slot={slotId} />
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
 
-            {decisionItems.length > 0 && (
-              <ul className="mt-7 space-y-5">
-                {decisionItems.map((item, idx) => {
-                  const Icon = decisionIcons[idx % decisionIcons.length];
-                  return (
-                    <li key={item.title} className="flex items-start gap-4">
-                      <span className="case-point-icon" aria-hidden="true">
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <div>
-                        <h3 className="text-sm font-semibold text-foreground sm:text-base">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                          {item.description}
-                        </p>
-                      </div>
+              {problem && (
+                <div className="case-problem-note">
+                  <p className="text-sm leading-6 text-muted-foreground">
+                    <strong className="font-semibold text-foreground">
+                      {tc('projects.problem')}{' '}
+                    </strong>
+                    {problem}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            <div className="case-column case-column-right">
+              <p className="eyebrow">02 / {tc('projects.technicalDecisions')}</p>
+              <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                {tc('projects.technicalDecisions')}
+              </h2>
+              <p className="mt-4 max-w-[60ch] text-base leading-7 text-muted-foreground">
+                {decisionsIntro}
+              </p>
+
+              {decisionItems.length > 0 && (
+                <ul className="case-entry-list">
+                  {decisionItems.map((item, idx) => {
+                    const Icon = decisionIcons[idx % decisionIcons.length];
+                    const slotId = `decision-${idx}`;
+                    return (
+                      <li key={item.title} className="case-entry" data-media-slot={slotId}>
+                        <div className="flex items-start gap-4">
+                          <span className="case-point-icon" aria-hidden="true">
+                            <Icon className="h-5 w-5" />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <h3 className="text-base font-semibold leading-snug text-foreground">
+                              {item.title}
+                            </h3>
+                            <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                              {item.description}
+                            </p>
+                          </div>
+                        </div>
+                        <CaseMediaSlot project={project} slot={slotId} />
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+
+              <div className="case-tech-block">
+                <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                  {tc('projects.technologies')}
+                </h3>
+                <ul
+                  className="mt-3.5 flex flex-wrap gap-2"
+                  aria-label={tc('a11y.techOf', { name: project.title })}
+                >
+                  {project.technologies.map((technology) => (
+                    <li className="tech-chip is-static" key={technology}>
+                      {technology}
                     </li>
-                  );
-                })}
-              </ul>
-            )}
-
-            <div className="mt-8">
-              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                {tc('projects.technologies')}
-              </h3>
-              <ul
-                className="mt-3.5 flex flex-wrap gap-2"
-                aria-label={tc('a11y.techOf', { name: project.title })}
-              >
-                {project.technologies.map((technology) => (
-                  <li className="tech-chip" key={technology}>
-                    {technology}
-                  </li>
-                ))}
-              </ul>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>

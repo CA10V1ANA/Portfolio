@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Briefcase, Code2, GraduationCap } from 'lucide-react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { EDUCATION } from '@/data/education';
 import { EXPERIENCE } from '@/data/experience';
@@ -26,25 +26,32 @@ export function Experience() {
   const { t: tc } = useTranslation('common');
   const reducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const [progressValue, setProgressValue] = useState(reducedMotion ? 1 : 0.15);
+  const [progressValue, setProgressValue] = useState(reducedMotion ? 1 : 0.12);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ['start 78%', 'end 68%'],
+    offset: ['start 82%', 'end 62%'],
   });
 
-  const pathLength = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 190,
+    damping: 30,
+    mass: 0.4,
+    restDelta: 0.001,
+  });
+
+  const pathLength = useTransform(smoothProgress, [0, 1], [0.06, 1]);
 
   useEffect(() => {
     if (reducedMotion) {
       setProgressValue(1);
       return;
     }
-    const unsubscribe = scrollYProgress.on('change', (latest) => {
+    const unsubscribe = smoothProgress.on('change', (latest) => {
       setProgressValue(latest);
     });
     return () => unsubscribe();
-  }, [reducedMotion, scrollYProgress]);
+  }, [reducedMotion, smoothProgress]);
 
   const currentRole = EXPERIENCE[0];
   const schoolInternship = EXPERIENCE[1];

@@ -6,15 +6,22 @@ import { Navbar } from '@/components/layout/Navbar';
 import { RouteMetadata } from '@/components/layout/RouteMetadata';
 import { KineticGrid } from '@/components/ui/kinetic-grid';
 
+interface NavigationLocationState {
+  focusSectionHeading?: string;
+  jumpAt?: number;
+}
+
 export function PortfolioLayout() {
   const location = useLocation();
   const { t } = useTranslation('common');
   const previousPath = useRef(location.pathname);
+  const isCaseRoute = location.pathname.startsWith('/projetos/');
 
   useEffect(() => {
     const changedRoute = previousPath.current !== location.pathname;
     previousPath.current = location.pathname;
     const sectionId = location.hash.replace('#', '');
+    const navState = (location.state ?? null) as NavigationLocationState | null;
 
     if (location.pathname === '/' && sectionId) {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,19 +41,35 @@ export function PortfolioLayout() {
           top: Math.max(0, top - offset),
           behavior: reducedMotion ? 'instant' : 'smooth',
         });
+
+        const headingId = navState?.focusSectionHeading;
+        const focusTarget = headingId
+          ? document.getElementById(headingId)
+          : changedRoute
+            ? target.querySelector<HTMLElement>('h2')
+            : null;
+        if (focusTarget) {
+          if (focusTarget.tabIndex < 0) {
+            focusTarget.tabIndex = -1;
+          }
+          focusTarget.focus({ preventScroll: true });
+        }
       };
+
       // Route chunks can mount after this effect; observe until the target exists.
       if (document.getElementById(sectionId)) {
         scroll();
         return;
       }
+      const main = document.getElementById('main-content');
+      if (!main) return;
       const observer = new MutationObserver(() => {
         if (document.getElementById(sectionId)) {
           scroll();
           observer.disconnect();
         }
       });
-      observer.observe(document.getElementById('main-content')!, {
+      observer.observe(main, {
         childList: true,
         subtree: true,
       });
@@ -59,14 +82,14 @@ export function PortfolioLayout() {
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
     }
-  }, [location.hash, location.key, location.pathname]);
+  }, [location.hash, location.key, location.pathname, location.state]);
 
   return (
     <>
       <a className="skip-link" href="#main-content">
         {t('a11y.skipToContent')}
       </a>
-      <KineticGrid />
+      <KineticGrid subtle={isCaseRoute} />
       <RouteMetadata />
       <Navbar />
       <main id="main-content" key={location.pathname} className="route-content">

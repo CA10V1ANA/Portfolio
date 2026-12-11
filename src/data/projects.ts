@@ -14,7 +14,12 @@ export const PROJECT_I18N_MAP: Record<string, string> = {
   'codementor-ia': 'codementorIa',
 };
 
-// Add real images from public/projects to screenshots; the first one becomes the cover.
+/**
+ * Add real images from `public/projects/` to `screenshots`.
+ * - Entries without `slot` become the main card & case cover (first entry wins).
+ * - Entries with `slot` ('built-0', 'built-1', 'decision-0', 'decision-1') render
+ *   directly alongside the corresponding feature or technical decision in the case page.
+ */
 export const PROJECTS: Project[] = [
   {
     id: 'js-boy',

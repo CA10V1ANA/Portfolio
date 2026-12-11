@@ -9,11 +9,11 @@ interface ProjectVisualProps {
   variant?: 'card' | 'case';
 }
 
-// Add screenshots to src/data/projects.ts to replace these typographic covers.
+// Add screenshots (without a `slot`) to src/data/projects.ts to replace these editorial covers.
 export function ProjectVisual({ project, variant = 'card' }: ProjectVisualProps) {
   const { t } = useTranslation('projects');
   const [failedSrc, setFailedSrc] = useState<string>();
-  const screenshot = project.screenshots?.[0];
+  const screenshot = project.screenshots?.find((item) => !item.slot) ?? project.screenshots?.[0];
   const key = PROJECT_I18N_MAP[project.id] ?? project.id;
 
   if (screenshot && screenshot.src !== failedSrc) {

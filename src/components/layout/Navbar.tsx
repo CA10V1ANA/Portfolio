@@ -137,7 +137,7 @@ export function Navbar() {
               toggleTheme({ x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 });
             }}
             aria-label={theme === 'dark' ? t('theme.light') : t('theme.dark')}
-            className="theme-toggle flex h-11 w-11 items-center justify-center rounded-md border border-border text-muted-foreground hover:text-foreground"
+            className="theme-toggle control-button flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -147,7 +147,7 @@ export function Navbar() {
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
             onClick={() => setIsOpen((value) => !value)}
-            className="flex h-11 w-11 items-center justify-center rounded-md border border-border lg:hidden"
+            className="control-button flex h-11 w-11 items-center justify-center rounded-md lg:hidden"
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

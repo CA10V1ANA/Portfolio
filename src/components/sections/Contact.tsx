@@ -137,9 +137,9 @@ export function Contact() {
 
               <a
                 href={CONTACT_LINKS.email.href}
-                className="inline-flex min-h-10 items-center gap-2 font-mono text-xs text-muted-foreground transition-colors hover:text-accent"
+                className="inline-flex min-h-10 max-w-full items-center gap-2 font-mono text-xs text-muted-foreground transition-colors [overflow-wrap:anywhere] hover:text-accent"
               >
-                <Mail className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <Mail className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                 <span>{CONTACT_LINKS.email.label}</span>
               </a>
             </div>

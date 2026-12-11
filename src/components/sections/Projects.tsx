@@ -22,12 +22,18 @@ export function Projects() {
     setCarouselIndex,
     carouselScrollLeft,
     setCarouselScrollLeft,
+    returnOrigin,
     setReturnOrigin,
   } = usePortfolioState();
 
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const previousFilterRef = useRef<string | null | undefined>(undefined);
+  const previousFilterRef = useRef<string | null>(projectFilterTechId);
+  const pendingRestoreScrollRef = useRef<number | null>(
+    returnOrigin === 'projects' && carouselScrollLeft > 0 ? carouselScrollLeft : null,
+  );
+
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -45,7 +51,7 @@ export function Projects() {
 
   const syncCarouselMetrics = useCallback(() => {
     const track = trackRef.current;
-    if (!track) return;
+    if (!track || pendingRestoreScrollRef.current !== null) return;
 
     const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
     const currentLeft = track.scrollLeft;
@@ -81,33 +87,37 @@ export function Projects() {
     setCarouselScrollLeft(currentLeft);
   }, [setCarouselIndex, setCarouselScrollLeft]);
 
-  // Restore scroll position on mount or reset cleanly when active filter changes.
+  // Restore carousel scroll when returning from a case opened from Projects,
+  // and reset cleanly to the start whenever the active Stack filter changes.
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
-    const isInitialMount = previousFilterRef.current === undefined;
-    const filterChanged =
-      previousFilterRef.current !== undefined && previousFilterRef.current !== projectFilterTechId;
-    previousFilterRef.current = projectFilterTechId;
-
+    const filterChanged = previousFilterRef.current !== projectFilterTechId;
     if (filterChanged) {
-      track.scrollTo({ left: 0, behavior: 'instant' });
-      setCarouselIndex(0);
-      setCarouselScrollLeft(0);
-    } else if (isInitialMount && carouselScrollLeft > 0) {
-      track.scrollTo({ left: carouselScrollLeft, behavior: 'instant' });
+      previousFilterRef.current = projectFilterTechId;
+      pendingRestoreScrollRef.current = null;
     }
 
-    const raf = requestAnimationFrame(syncCarouselMetrics);
-    return () => cancelAnimationFrame(raf);
-  }, [
-    carouselScrollLeft,
-    projectFilterTechId,
-    setCarouselIndex,
-    setCarouselScrollLeft,
-    syncCarouselMetrics,
-  ]);
+    let rafInner = 0;
+    const rafOuter = requestAnimationFrame(() => {
+      if (filterChanged) {
+        track.scrollTo({ left: 0, behavior: 'instant' });
+        setCarouselIndex(0);
+        setCarouselScrollLeft(0);
+      } else if (pendingRestoreScrollRef.current !== null) {
+        const savedLeft = pendingRestoreScrollRef.current;
+        pendingRestoreScrollRef.current = null;
+        track.scrollTo({ left: savedLeft, behavior: 'instant' });
+      }
+      rafInner = requestAnimationFrame(syncCarouselMetrics);
+    });
+
+    return () => {
+      cancelAnimationFrame(rafOuter);
+      cancelAnimationFrame(rafInner);
+    };
+  }, [projectFilterTechId, setCarouselIndex, setCarouselScrollLeft, syncCarouselMetrics]);
 
   useEffect(() => {
     window.addEventListener('resize', syncCarouselMetrics);
@@ -157,17 +167,20 @@ export function Projects() {
     setProjectFilterTechId(null);
     setCarouselIndex(0);
     setCarouselScrollLeft(0);
+    requestAnimationFrame(() => {
+      headingRef.current?.focus({ preventScroll: true });
+    });
   };
 
   const safeIndex = Math.min(carouselIndex, Math.max(0, visibleProjects.length - 1));
-  const indicatorPercent =
+  const indicatorRatio =
     visibleProjects.length <= 1
-      ? 100
+      ? 1
       : Math.max(
-          (1 / visibleProjects.length) * 100,
+          1 / visibleProjects.length,
           Math.min(
-            100,
-            (1 / visibleProjects.length + scrollProgress * (1 - 1 / visibleProjects.length)) * 100,
+            1,
+            1 / visibleProjects.length + scrollProgress * (1 - 1 / visibleProjects.length),
           ),
         );
 
@@ -179,17 +192,22 @@ export function Projects() {
       data-scroll-section
     >
       <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <div className="max-w-2xl">
+        <div className="min-w-0 max-w-2xl">
           <p className="eyebrow">{t('projectsSection.eyebrow')}</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <h2 id="projects-title" className="projects-heading">
+            <h2
+              ref={headingRef}
+              id="projects-title"
+              tabIndex={-1}
+              className="projects-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+            >
               {t('projectsSection.titlePrefix')} <span>{t('projectsSection.titleHighlight')}</span>
             </h2>
             {activeFilterTech && (
               <div className="projects-filter-pill" role="status">
                 <span>{t('projectsSection.filteredBy', { tech: activeFilterTech.name })}</span>
                 <button type="button" onClick={handleClearFilter} className="projects-filter-clear">
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {t('projectsSection.clearFilter')}
                 </button>
               </div>
@@ -253,14 +271,14 @@ export function Projects() {
                   <p className="mt-1.5 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
                     {tp(`${key}.shortType`)}
                   </p>
-                  <div className="mt-5 pt-1">
+                  <div className="mt-auto pt-5">
                     <Link
                       className="project-carousel-cta"
                       to={PROJECT_PATH(project)}
                       onClick={handleSaveBeforeCase}
                     >
                       {tc('actions.viewCase')}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
@@ -272,11 +290,20 @@ export function Projects() {
 
       <div className="mt-8 flex items-center gap-6" aria-live="polite">
         <div className="projects-progress-rail" aria-hidden="true">
-          <span className="projects-progress-fill" style={{ width: `${indicatorPercent}%` }} />
-          <span className="projects-progress-dot" style={{ left: `${indicatorPercent}%` }} />
+          <span
+            className="projects-progress-fill"
+            style={{ transform: `scaleX(${indicatorRatio})` }}
+          />
+          <span
+            className="projects-progress-dot-track"
+            style={{ transform: `translateX(${(indicatorRatio - 1) * 100}%)` }}
+          >
+            <span className="projects-progress-dot" />
+          </span>
         </div>
-        <p className="shrink-0 font-mono text-xs text-muted-foreground">
+        <p className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
           {tc('projects.carouselCounter', {
+            count: visibleProjects.length,
             current: safeIndex + 1,
             total: visibleProjects.length,
           })}

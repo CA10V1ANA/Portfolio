@@ -86,7 +86,7 @@ export function LanguageSelector() {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={t('language.label')}
-        className="flex h-11 items-center gap-1.5 rounded-md border border-border px-3 text-sm text-muted-foreground hover:text-foreground"
+        className="control-button flex h-11 items-center gap-1.5 rounded-md px-3 text-sm text-muted-foreground hover:text-foreground"
       >
         <Globe className="h-4 w-4" aria-hidden="true" />
         <span className="font-medium">{currentLocale.shortCode}</span>
@@ -103,7 +103,7 @@ export function LanguageSelector() {
           tabIndex={-1}
           aria-label={t('language.label')}
           onKeyDown={onKeyDown}
-          className="absolute right-0 top-full z-50 mt-2 min-w-[12rem] overflow-hidden rounded-lg border border-border bg-card shadow-xl"
+          className="language-popover absolute right-0 top-full z-50 mt-2 min-w-[12rem] origin-top-right overflow-hidden rounded-lg bg-card shadow-xl"
         >
           {SUPPORTED_LOCALES.map((locale) => {
             const isSelected = locale.code === i18n.language;

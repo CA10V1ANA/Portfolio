@@ -195,13 +195,14 @@ function buildGitLayout(
 export interface KineticGridProps {
   children?: ReactNode;
   className?: string;
+  subtle?: boolean;
 }
 
 /**
  * Interactive kinetic grid fused with Git branch paths and portfolio stack nodes.
  * Uses flat pre-allocated buffers, 1x canvas backing store, and sleeps at 0% CPU at rest.
  */
-export function KineticGrid({ children, className }: KineticGridProps) {
+export function KineticGrid({ children, className, subtle = false }: KineticGridProps) {
   const { theme } = useTheme();
   const themeRef = useRef(theme);
   themeRef.current = theme;
@@ -696,7 +697,11 @@ export function KineticGrid({ children, className }: KineticGridProps) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={cn('pointer-events-none fixed inset-0 -z-10 h-full w-full', className)}
+      className={cn(
+        'pointer-events-none fixed inset-0 -z-10 h-full w-full transition-opacity duration-300',
+        subtle ? 'opacity-30' : 'opacity-100',
+        className,
+      )}
     />
   );
 

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, GitBranch } from 'lucide-react';
 import { useReducedMotion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   BRANCHES,
@@ -27,6 +27,7 @@ export function Skills() {
     setCarouselScrollLeft,
     setReturnOrigin,
   } = usePortfolioState();
+  const navigate = useNavigate();
   const sectionRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
   const [manualUntil, setManualUntil] = useState(0);
@@ -110,20 +111,9 @@ export function Skills() {
     setProjectFilterTechId(active.id);
     setCarouselIndex(0);
     setCarouselScrollLeft(0);
-    const target = document.getElementById('projects');
-    if (target) {
-      let top = 0;
-      let node: HTMLElement | null = target;
-      while (node) {
-        top += node.offsetTop;
-        node = node.offsetParent as HTMLElement | null;
-      }
-      const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 80;
-      window.scrollTo({
-        top: Math.max(0, top - offset),
-        behavior: reducedMotion ? 'instant' : 'smooth',
-      });
-    }
+    navigate('/#projects', {
+      state: { focusSectionHeading: 'projects-title', jumpAt: Date.now() },
+    });
   }
 
   const orbitNodes = [previous, active, next];
@@ -135,7 +125,7 @@ export function Skills() {
     <section
       ref={sectionRef}
       id="skills"
-      className="border-y border-border bg-card/50"
+      className="stack-section"
       aria-labelledby="stack-title"
       data-scroll-section
     >
@@ -212,79 +202,79 @@ export function Skills() {
           </svg>
 
           <div className="stack-detail">
-            <div
-              className="stack-orbit"
-              role="group"
-              aria-label={`${t('technologySelector')}: ${branchLabel}`}
-            >
-              <svg
-                className="stack-orbit-cable"
-                viewBox="0 0 1000 220"
-                preserveAspectRatio="none"
-                aria-hidden="true"
+            <div className="stack-stage">
+              <div
+                className="stack-orbit"
+                role="group"
+                aria-label={`${t('technologySelector')}: ${branchLabel}`}
               >
-                <path d="M 145 104 C 280 104 350 104 500 104 C 650 104 720 104 855 104" />
-              </svg>
-              {orbitNodes.map((technology, position) => {
-                const Icon = technology.icon;
-                const isActive = position === 1;
-                return (
-                  <button
-                    key={`orbit-slot-${position}`}
-                    type="button"
-                    className={cn('stack-node', isActive && 'is-head')}
-                    onClick={() => select(technologyIndex(technology))}
-                    aria-label={tc('a11y.selectTech', { name: technology.name })}
-                    aria-pressed={isActive}
-                  >
-                    {isActive && <span className="head-label">● {t('head')}</span>}
-                    <span
-                      key={technology.id}
-                      className={cn('stack-node-icon', isActive && 'stack-node-enter')}
-                    >
-                      <Icon aria-hidden="true" />
-                    </span>
-                    <span className="stack-node-name">{technology.name}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="stack-active-copy" aria-live="polite">
-              <p className="eyebrow">{activeBranch.gitLabel} → main</p>
-              <h3>{active.name}</h3>
-              <p>{branchLabel}</p>
-              <p className="stack-context">{t(`tech.${active.id}`)}</p>
-            </div>
-
-            <div
-              className="stack-tech-list"
-              role="group"
-              aria-label={`${t('technologySelector')}: ${branchLabel}`}
-            >
-              {branchItems.map((technology) => (
-                <button
-                  type="button"
-                  key={technology.id}
-                  onClick={() => select(technologyIndex(technology))}
-                  aria-pressed={technology.id === active.id}
-                  className="tech-chip"
+                <svg
+                  className="stack-orbit-cable"
+                  viewBox="0 0 1000 220"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
                 >
-                  {technology.name}
-                </button>
-              ))}
+                  <path d="M 145 104 C 280 104 350 104 500 104 C 650 104 720 104 855 104" />
+                </svg>
+                {orbitNodes.map((technology, position) => {
+                  const Icon = technology.icon;
+                  const isActive = position === 1;
+                  return (
+                    <button
+                      key={`orbit-slot-${position}`}
+                      type="button"
+                      className={cn('stack-node', isActive && 'is-head')}
+                      onClick={() => select(technologyIndex(technology))}
+                      aria-label={tc('a11y.selectTech', { name: technology.name })}
+                      aria-pressed={isActive}
+                    >
+                      {isActive && <span className="head-label">● {t('head')}</span>}
+                      <span
+                        key={technology.id}
+                        className={cn('stack-node-icon', isActive && 'stack-node-enter')}
+                      >
+                        <Icon aria-hidden="true" />
+                      </span>
+                      <span className="stack-node-name">{technology.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div key={active.id} className="stack-active-copy" aria-live="polite">
+                <p className="eyebrow">{activeBranch.gitLabel} → main</p>
+                <h3>{active.name}</h3>
+                <p>{branchLabel}</p>
+                <p className="stack-context">{t(`tech.${active.id}`)}</p>
+              </div>
+
+              <div
+                className="stack-tech-list"
+                role="group"
+                aria-label={`${t('technologySelector')}: ${branchLabel}`}
+              >
+                {branchItems.map((technology) => (
+                  <button
+                    type="button"
+                    key={technology.id}
+                    onClick={() => select(technologyIndex(technology))}
+                    aria-pressed={technology.id === active.id}
+                    className="tech-chip"
+                  >
+                    {technology.name}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className="stack-projects-panel" aria-live="polite">
+            <aside className="stack-projects-panel" aria-live="polite">
               <div className="stack-projects-header">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <h4 className="font-display text-base font-semibold text-foreground sm:text-lg">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <h4 className="min-w-0 font-display text-base font-semibold text-foreground sm:text-lg">
                     {t('relatedProjects.title', { tech: active.name })}
                   </h4>
                   {relatedProjects.length > 0 && (
-                    <span className="rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
-                      {relatedProjects.length}
-                    </span>
+                    <span className="stack-count-badge">{relatedProjects.length}</span>
                   )}
                 </div>
 
@@ -292,25 +282,25 @@ export function Skills() {
                   <button
                     type="button"
                     onClick={handleViewInCarousel}
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-accent/40 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-accent transition-colors hover:border-accent hover:bg-primary hover:text-primary-foreground"
+                    className="stack-carousel-cta"
                   >
                     {t('relatedProjects.viewInCarousel')}
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </button>
                 )}
               </div>
 
               {relatedProjects.length > 0 ? (
-                <ul key={active.id} className="stack-projects-grid">
+                <ul key={active.id} className="stack-projects-list">
                   {relatedProjects.map((project) => {
                     const i18nKey = PROJECT_I18N_MAP[project.id] ?? project.id;
                     return (
-                      <li key={project.id} className="stack-project-item">
-                        <div className="min-w-0">
-                          <p className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+                      <li key={project.id} className="stack-project-row">
+                        <div className="min-w-0 flex-1">
+                          <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground">
                             {tp(`${i18nKey}.shortType`)}
                           </p>
-                          <p className="mt-1 font-display text-base font-semibold text-foreground">
+                          <p className="mt-1 font-display text-base font-semibold leading-snug text-foreground">
                             {project.title}
                           </p>
                           <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
@@ -320,10 +310,10 @@ export function Skills() {
                         <Link
                           to={PROJECT_PATH(project)}
                           onClick={() => setReturnOrigin('skills')}
-                          className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-accent transition-colors hover:text-foreground"
+                          className="stack-project-link"
                         >
                           {tc('actions.viewCase')}
-                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         </Link>
                       </li>
                     );
@@ -334,7 +324,7 @@ export function Skills() {
                   {t('relatedProjects.empty', { tech: active.name })}
                 </p>
               )}
-            </div>
+            </aside>
           </div>
         </div>
       </div>

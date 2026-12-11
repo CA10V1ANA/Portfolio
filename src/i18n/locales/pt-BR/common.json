@@ -70,7 +70,8 @@
   "projects": {
     "label": "Projetos",
     "counter": "{{current}} de {{total}}",
-    "carouselCounter": "{{current}} de {{total}} projetos",
+    "carouselCounter_one": "{{current}} de {{total}} projeto",
+    "carouselCounter_other": "{{current}} de {{total}} projetos",
     "problem": "Problema.",
     "contribution": "Minha atuação.",
     "whatIBuilt": "O que construí",
