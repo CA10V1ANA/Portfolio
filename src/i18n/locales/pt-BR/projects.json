@@ -1,45 +1,178 @@
 {
   "jsBoy": {
-    "subtitle": "Gestão de Entregas Empresariais",
+    "shortType": "Aplicação web",
+    "subtitle": "Gestão de entregas empresariais para uma operação familiar.",
     "category": "Projeto real · Full Stack",
+    "roleContext": "Projeto real · Full Stack e arquitetura ponta a ponta",
     "statusLabel": "Em homologação",
     "context": "Projeto real · Full Stack",
     "description": "Plataforma para organizar a operação de uma empresa familiar de entregas empresariais, com gestão de clientes, entregadores, pedidos, preços e acompanhamento operacional.",
     "problem": "Processos manuais e informações descentralizadas dificultavam o acompanhamento das entregas.",
-    "contribution": "Desenvolvimento da aplicação web, API e base de dados, com autenticação por perfil e evolução contínua do fluxo operacional."
+    "contribution": "Desenvolvimento da aplicação web, API e base de dados, com autenticação por perfil e evolução contínua do fluxo operacional.",
+    "builtIntro": "Uma plataforma web completa para estruturar a rotina de uma operação familiar de entregas, conectando clientes, entregadores e gestão.",
+    "builtItems": [
+      {
+        "title": "Fluxo operacional de pedidos e múltiplas paradas",
+        "description": "Cadastro de clientes, entregadores, precificação e acompanhamento centralizado das entregas em andamento."
+      },
+      {
+        "title": "Controle de acesso por perfil e painel administrativo",
+        "description": "Experiências separadas por perfil de uso para dar clareza operacional e rastreabilidade ao dia a dia."
+      }
+    ],
+    "decisionsIntro": "Arquitetura Full Stack com foco em integridade dos dados, regras de negócio bem definidas e evolução contínua.",
+    "decisionItems": [
+      {
+        "title": "API em Java 21 e Spring Boot com Flyway",
+        "description": "Regras de negócio centralizadas no backend, persistência relacional em PostgreSQL e migrações versionadas."
+      },
+      {
+        "title": "Interface responsiva em React e TypeScript",
+        "description": "Formulários tipados e integração direta com a API para reduzir erros no preenchimento operacional."
+      }
+    ]
   },
   "sonhoDePudim": {
-    "subtitle": "Vitrine digital e encomendas",
+    "shortType": "Site institucional",
+    "subtitle": "Vitrine digital e encomendas para confeitaria artesanal.",
     "category": "Projeto para cliente · Confeitaria artesanal",
+    "roleContext": "Projeto para cliente · Front-end e deploy contínuo",
     "statusLabel": "Publicado · Concluído",
     "context": "Projeto para cliente · Confeitaria artesanal",
     "description": "Site institucional e vitrine digital da confeitaria artesanal Sonho de Pudim, com apresentação de sabores e tamanhos, prova social e atendimento integrado ao iFood e WhatsApp.",
     "problem": "Organizar tamanhos, versões tradicional e zero lactose e diferentes canais de pedido (iFood, eventos, revenda e atendimento direto) em uma experiência clara no celular.",
-    "contribution": "Desenvolvimento completo em Angular com Signals e SCSS, modal unificado para pedidos e orçamentos via WhatsApp, animações de rolagem e publicação contínua na Vercel."
+    "contribution": "Desenvolvimento completo em Angular com Signals e SCSS, modal unificado para pedidos e orçamentos via WhatsApp, animações de rolagem e publicação contínua na Vercel.",
+    "builtIntro": "Vitrine digital pensada para valorizar os sabores artesanais e encurtar o caminho do cliente até o pedido.",
+    "builtItems": [
+      {
+        "title": "Catálogo de sabores, tamanhos e opções zero lactose",
+        "description": "Apresentação clara dos formatos disponíveis, diferenciais da marca e prova social para conversão rápida no celular."
+      },
+      {
+        "title": "Modal unificado integrado ao WhatsApp e iFood",
+        "description": "Fluxo direto para pedidos, eventos e revenda com mensagem estruturada pronta para envio."
+      }
+    ],
+    "decisionsIntro": "Front-end leve e rápido priorizando leitura mobile, desempenho e manutenção simples.",
+    "decisionItems": [
+      {
+        "title": "Angular 22 com Signals e SCSS modular",
+        "description": "Estado reativo enxuto para seleção de variações e estilo fiel à identidade visual da confeitaria."
+      },
+      {
+        "title": "Experiência mobile-first com publicação na Vercel",
+        "description": "Animações sutis de rolagem, carregamento ágil e deploy contínuo para atualizações rápidas do cardápio."
+      }
+    ]
   },
   "mdFilms": {
-    "subtitle": "Portfólio audiovisual e orçamentos",
+    "shortType": "Portfólio",
+    "subtitle": "Portfólio audiovisual e montagem de orçamentos personalizados.",
     "category": "Projeto para cliente · Audiovisual",
+    "roleContext": "Projeto para cliente · Front-end, fluxos interativos e deploy",
     "statusLabel": "Em desenvolvimento · Publicado",
     "context": "Projeto para cliente · Audiovisual",
     "description": "Portfólio e catálogo de pacotes para a profissional de audiovisual Madu Reis, reunindo trabalhos filtrados, planos de cobertura e montagem de orçamento personalizado para o WhatsApp.",
     "problem": "Apresentar serviços e pacotes de casamento/eventos com flexibilidade para personalização de equipe, horas e entregas sem atrito no pedido de orçamento.",
-    "contribution": "Desenvolvimento em Angular 22 com rotas, galeria com filtros, modal multi-etapas para pacote personalizado, geração automática da mensagem no WhatsApp, testes de regras e deploy na Vercel."
+    "contribution": "Desenvolvimento em Angular 22 com rotas, galeria com filtros, modal multi-etapas para pacote personalizado, geração automática da mensagem no WhatsApp, testes de regras e deploy na Vercel.",
+    "builtIntro": "Portfólio audiovisual que combina apresentação editorial dos trabalhos com um construtor interativo de pacotes.",
+    "builtItems": [
+      {
+        "title": "Galeria filtrável e catálogo de pacotes de cobertura",
+        "description": "Organização dos serviços de foto e filme para eventos, com navegação clara por categorias."
+      },
+      {
+        "title": "Construtor multi-etapas de orçamento para WhatsApp",
+        "description": "Seleção guiada de horas, equipe e entregas com geração automática do resumo formatado."
+      }
+    ],
+    "decisionsIntro": "Arquitetura em Angular orientada a regras claras de cálculo e experiência sem atrito no orçamento.",
+    "decisionItems": [
+      {
+        "title": "Angular 22 com roteamento e regras testadas",
+        "description": "Separação entre apresentação e lógica de montagem de pacotes para garantir previsibilidade nos valores."
+      },
+      {
+        "title": "Fluxo responsivo e entrega contínua na Vercel",
+        "description": "Navegação fluida entre portfólio e pacotes, pensada para clientes acessando a partir de redes sociais."
+      }
+    ]
   },
   "ifMake": {
-    "subtitle": "Portfólio de Social Media",
+    "shortType": "Portfólio",
+    "subtitle": "Portfólio digital de audiovisual e posicionamento criativo.",
     "category": "Projeto para cliente",
+    "roleContext": "Projeto para cliente · Front-end e publicação",
     "statusLabel": "Publicado",
     "context": "Projeto para cliente",
-    "description": "Site para apresentar os serviços, trabalhos e posicionamento profissional de uma cliente de social media."
+    "description": "Site desenvolvido para apresentar serviços, trabalhos realizados e posicionamento profissional da IF Videomaker em uma experiência direta e responsiva.",
+    "problem": "Centralizar portfólio, proposta de valor e contato profissional em uma página rápida e fácil de compartilhar.",
+    "contribution": "Desenvolvimento completo da interface responsiva em React, TypeScript, Vite e Tailwind CSS com publicação na Vercel.",
+    "builtIntro": "Página de apresentação profissional focada em destacar o trabalho visual e facilitar o contato com novos clientes.",
+    "builtItems": [
+      {
+        "title": "Apresentação de serviços e trabalhos selecionados",
+        "description": "Hierarquia visual limpa para dar protagonismo aos projetos e ao posicionamento da marca."
+      },
+      {
+        "title": "Experiência direta para contato e conversão",
+        "description": "Chamadas claras e navegação enxuta para visitantes chegando pelo celular."
+      }
+    ],
+    "decisionsIntro": "Stack enxuta em React e TypeScript para entregar performance, clareza visual e manutenção simples.",
+    "decisionItems": [
+      {
+        "title": "React, TypeScript e Vite",
+        "description": "Componentização modular e build otimizado para carregamento rápido em dispositivos móveis."
+      },
+      {
+        "title": "Estilização responsiva com Tailwind CSS",
+        "description": "Consistência tipográfica, contraste adequado e adaptação fluida entre telas."
+      }
+    ]
+  },
+  "cantinhoDasCores": {
+    "shortType": "Plataforma educativa",
+    "subtitle": "Atividades educativas acessíveis para crianças autistas.",
+    "category": "Projeto de extensão · Acessibilidade",
+    "roleContext": "Projeto de extensão · Tech Lead e Full Stack",
+    "statusLabel": "Publicado",
+    "context": "Projeto de extensão · Tech Lead e Full Stack",
+    "description": "Plataforma interativa de aprendizagem pensada com foco em acessibilidade, inclusão e autonomia no contexto do autismo, acompanhada pela mascote Nuvi e por um painel pedagógico para pais e educadores.",
+    "problem": "Oferecer atividades lúdicas previsíveis, sensorialmente confortáveis e com acompanhamento pedagógico estruturado para crianças autistas, educadores e responsáveis.",
+    "contribution": "Atuação como tech lead e desenvolvedor Full Stack, liderando a arquitetura, a interface em React + Vite, o backend em Python + FastAPI + SQLite e os recursos de acessibilidade do projeto até o deploy.",
+    "builtIntro": "Uma plataforma interativa de aprendizagem com a mascote Nuvi, pensada com foco em acessibilidade, inclusão e autonomia no contexto do autismo.",
+    "builtItems": [
+      {
+        "title": "Modo Calmo, narração, fonte ampliada e controle de áudio",
+        "description": "Uma experiência mais acolhedora e personalizável com síntese de voz, ajuste de fonte, alto contraste e controle sonoro, respeitando diferentes sensibilidades."
+      },
+      {
+        "title": "Relatório pedagógico com exportação em PDF",
+        "description": "Registro das atividades realizadas e da evolução por faixa etária, gerando um relatório claro e pronto para acompanhamento e compartilhamento."
+      }
+    ],
+    "decisionsIntro": "Um desenvolvimento Full Stack com foco em performance, acessibilidade e uma experiência simples e segura para crianças, educadores e responsáveis.",
+    "decisionItems": [
+      {
+        "title": "Arquitetura",
+        "description": "Front-end em React e Vite integrado a API em Python/FastAPI com SQLite, autenticação JWT e fallback local para manter o uso fluido."
+      },
+      {
+        "title": "Acessibilidade",
+        "description": "Interface clara, navegação simples, contraste adequado, Modo Calmo e recursos de apoio à comunicação por voz."
+      }
+    ]
   },
   "gymflow": {
+    "shortType": "Sistema web",
     "subtitle": "Gestão de academias",
     "category": "Projeto Full Stack",
     "statusLabel": "Projeto",
     "description": "Sistema de gestão de academias com alunos, matrículas, treinos e financeiro."
   },
   "codementorIa": {
+    "shortType": "Projeto de estudo",
     "subtitle": "Chat acadêmico de programação",
     "category": "Projeto de estudo",
     "statusLabel": "Projeto",

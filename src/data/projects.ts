@@ -9,6 +9,7 @@ export const PROJECT_I18N_MAP: Record<string, string> = {
   'sonho-de-pudim': 'sonhoDePudim',
   'md-films': 'mdFilms',
   'if-make': 'ifMake',
+  'cantinho-das-cores': 'cantinhoDasCores',
   gymflow: 'gymflow',
   'codementor-ia': 'codementorIa',
 };
@@ -47,10 +48,20 @@ export const PROJECTS: Project[] = [
   {
     id: 'if-make',
     screenshots: [],
-    title: 'IF Make',
+    title: 'IF Videomaker',
     status: 'deployed',
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
     demoUrl: 'https://if-make.vercel.app/',
+    featured: true,
+  },
+  {
+    id: 'cantinho-das-cores',
+    screenshots: [],
+    title: 'Cantinho das Cores',
+    status: 'deployed',
+    technologies: ['React', 'Vite', 'JavaScript', 'CSS3', 'Python', 'FastAPI', 'SQLite', 'JWT'],
+    githubUrl: 'https://github.com/CA10V1ANA/Cantinho_Das_Cores',
+    demoUrl: 'https://cantinho-das-cores.vercel.app/',
     featured: true,
   },
   {
@@ -70,3 +81,9 @@ export const PROJECTS: Project[] = [
     featured: false,
   },
 ];
+
+/**
+ * Public catalog shown in the home carousel, Stack relations, and case study pager.
+ * Preserves published order and appends Cantinho das Cores.
+ */
+export const CATALOG_PROJECTS: Project[] = PROJECTS.filter((project) => project.featured);

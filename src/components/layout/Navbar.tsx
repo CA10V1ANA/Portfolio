@@ -20,13 +20,16 @@ export function Navbar() {
   useEffect(() => {
     const update = () => {
       setScrolled(window.scrollY > 24);
+      if (location.pathname === '/' && window.scrollY < 100) {
+        setActiveSection('hero');
+      }
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0);
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
-  }, []);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (location.pathname !== '/') return;

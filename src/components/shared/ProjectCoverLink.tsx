@@ -4,7 +4,13 @@ import { PROJECT_PATH } from '@/lib/constants';
 import { ProjectVisual } from './ProjectVisual';
 import type { Project } from '@/types';
 
-export function ProjectCoverLink({ project, label }: { project: Project; label: string }) {
+interface ProjectCoverLinkProps {
+  project: Project;
+  label: string;
+  onNavigate?: () => void;
+}
+
+export function ProjectCoverLink({ project, label, onNavigate }: ProjectCoverLinkProps) {
   const ref = useRef<HTMLAnchorElement>(null);
   const frame = useRef<number | undefined>(undefined);
   const enabled = useRef(false);
@@ -50,6 +56,7 @@ export function ProjectCoverLink({ project, label }: { project: Project; label: 
       to={PROJECT_PATH(project)}
       className="project-cover-link"
       aria-label={label}
+      onClick={onNavigate}
       onPointerMove={tilt}
       onPointerLeave={reset}
       onPointerCancel={reset}

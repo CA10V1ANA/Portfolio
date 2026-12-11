@@ -1,7 +1,11 @@
 {
   "home": {
-    "eyebrow": "Full Stack Developer · Fortaleza, CE",
-    "description": "Desenvolvo aplicações completas, do backend à interface, transformando problemas reais em produtos de software.",
+    "eyebrow": "Desenvolvedor Full Stack · Fortaleza, CE",
+    "titleLine1": "Desenvolvimento",
+    "titleLine2Prefix": "com",
+    "titleHighlight": "propósito.",
+    "description": "Crio aplicações web e sistemas para projetos reais.",
+    "roleTag": "Full Stack Developer",
     "ctaAbout": "Conhecer meu trabalho",
     "ctaProject": "Projeto em destaque",
     "devFile": "developer.ts",
@@ -13,41 +17,66 @@
       "title": "Caio Viana — Desenvolvedor Full Stack",
       "description": "Portfólio de Caio Viana, desenvolvedor Full Stack em Fortaleza, CE."
     },
-    "ctaProjects": "Ver projetos",
+    "ctaProjects": "Explorar projetos",
     "ctaFeatured": "Explorar JS BOY",
     "discipline": "Backend, interface e o que conecta os dois.",
     "selectedWork": "Trabalhos selecionados"
   },
   "about": {
-    "eyebrow": "03 / Sobre",
-    "title": "Antes do código, o problema.",
-    "p1": "Sou desenvolvedor Full Stack e estudante de Engenharia de Software. Minha atuação passa por sistemas corporativos, projetos criados para problemas reais e diferentes camadas de uma aplicação.",
-    "p2": "Tenho interesse em backend, frontend, arquitetura e produto. No JS BOY, por exemplo, desenvolvo uma plataforma de gestão de entregas para uma operação familiar.",
+    "eyebrow": "// SOBRE MIM",
+    "title": "Olá, eu sou Caio Viana.",
+    "titlePrefix": "Olá, eu sou",
+    "titleHighlight": "Caio Viana.",
+    "p1": "Estudo Engenharia de Software e desenvolvo aplicações Full Stack. Atuei como tech lead no Cantinho das Cores, da interface ao deploy.",
+    "p2": "No JS BOY, desenvolvo um sistema de gestão para um negócio familiar de entregas.",
     "p3": "Gosto de entender o problema antes de escolher a tecnologia e acompanhar o caminho da solução, da modelagem à experiência final de quem usa o produto.",
+    "highlightFullStack": "Desenvolvimento Full Stack",
+    "highlightTechLead": "Liderança técnica",
+    "terminalCaption": "Resumo técnico",
+    "terminalStackLabel": "stack",
+    "terminalFocusLabel": "foco",
+    "terminalFocusValue": "Interface → API → Deploy",
+    "terminalBaseLabel": "base",
+    "terminalEducationLabel": "formação",
+    "terminalEducationValue": "Engenharia de Software",
     "seo": {
       "title": "Sobre — Caio Viana",
       "description": "Conheça a atuação, formação e abordagem de Caio Viana em desenvolvimento de software."
     }
   },
   "projectsSection": {
-    "eyebrow": "02 / Projetos",
-    "title": "Software com contexto real.",
-    "description": "Uma seleção de produtos, estudos e soluções construídas do problema à interface."
+    "eyebrow": "// PROJETOS",
+    "title": "Projetos selecionados.",
+    "titlePrefix": "Projetos",
+    "titleHighlight": "selecionados.",
+    "description": "Aplicações, plataformas e sites que desenvolvi.",
+    "carouselLabel": "Carrossel de projetos selecionados",
+    "filteredBy": "Filtro: {{tech}}",
+    "clearFilter": "Limpar filtro"
   },
   "experience": {
-    "eyebrow": "05 / Trajetória",
-    "title": "Experiência e formação",
-    "subtitle": "Uma trajetória em construção entre trabalho profissional, formação e projetos próprios.",
+    "eyebrow": "// TRAJETÓRIA",
+    "title": "Minha trajetória",
+    "subtitle": "Uma linha do tempo da minha evolução como desenvolvedor.",
+    "timelineLabel": "Linha do tempo profissional e acadêmica",
     "current": "atual",
     "ongoing": "em andamento",
+    "tags": {
+      "education": "formação",
+      "internship": "estágio",
+      "graduation": "graduação",
+      "work": "atuação"
+    },
     "role": {
       "ravTitle": "Estagiário em Desenvolvimento de Sistemas",
+      "ravShortTitle": "Desenvolvimento de Sistemas · RAV",
       "ravPeriod": "Mai/2026",
       "ravDesc1": "Atuação na evolução e manutenção de sistemas corporativos, compreendendo fluxos entre interface, APIs, serviços externos e banco de dados.",
       "ravDesc2": "Atuação no sistema Fiber, com manutenção de funcionalidades e integração de dados com serviços do Jarbis.",
       "ravDesc3": "Investigação e correção de problemas em funcionalidades, analisando regras de negócio, requisições HTTP, respostas JSON e dados persistidos.",
       "ravDesc4": "Trabalho diário com Groovy/Grails e Oracle, utilizando Git e GitHub para versionamento.",
       "ravInternshipTitle": "Estágio escolar (EEEP Marwin)",
+      "ravInternshipShort": "Estágio escolar · RAV",
       "ravInternshipPeriod": "Ago/2025 — Dez/2025"
     },
     "education": {
@@ -60,14 +89,17 @@
       "marwinDesc": "Formação técnica integrada ao ensino médio, com fundamentos de programação e desenvolvimento de sistemas."
     },
     "seo": {
-      "title": "Experiência — Caio Viana",
+      "title": "Trajetória — Caio Viana",
       "description": "Experiência profissional na Rav Tecnologia e formação em Engenharia de Software de Caio Viana."
     }
   },
   "contact": {
-    "eyebrow": "06 / Contato",
-    "title": "Vamos construir algo útil.",
-    "description": "Tem uma oportunidade, projeto ou quer conversar sobre desenvolvimento? Vamos nos conectar.",
+    "eyebrow": "// CONTATO",
+    "title": "Vamos conversar?",
+    "titlePrefix": "Vamos",
+    "titleHighlight": "conversar?",
+    "description": "Estou aberto a projetos, oportunidades e conexões.",
+    "sendMessage": "Enviar uma mensagem",
     "seo": {
       "title": "Contato — Caio Viana",
       "description": "Entre em contato com Caio Viana para conversar sobre desenvolvimento de software."

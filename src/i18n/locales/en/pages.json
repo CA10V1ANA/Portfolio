@@ -1,7 +1,11 @@
 {
   "home": {
     "eyebrow": "Full Stack Developer · Fortaleza, CE",
-    "description": "I build end-to-end applications, from backend to interface, turning real problems into software products.",
+    "titleLine1": "Development",
+    "titleLine2Prefix": "with",
+    "titleHighlight": "purpose.",
+    "description": "I build web applications and systems for real-world projects.",
+    "roleTag": "Full Stack Developer",
     "ctaAbout": "Learn about my work",
     "ctaProject": "Featured project",
     "devFile": "developer.ts",
@@ -13,41 +17,66 @@
       "title": "Caio Viana — Full Stack Developer",
       "description": "Portfolio of Caio Viana, Full Stack Developer based in Fortaleza, Brazil."
     },
-    "ctaProjects": "View projects",
+    "ctaProjects": "Explore projects",
     "ctaFeatured": "Explore JS BOY",
     "discipline": "Backend, interface and everything in between.",
     "selectedWork": "Selected work"
   },
   "about": {
-    "eyebrow": "03 / About",
-    "title": "Before the code, the problem.",
-    "p1": "I'm a Full Stack Developer and Software Engineering student. My work spans enterprise systems, projects built for real-world problems and different layers of an application.",
-    "p2": "I'm interested in backend, frontend, architecture and product. In JS BOY, for instance, I'm building a delivery management platform for a family business.",
+    "eyebrow": "// ABOUT ME",
+    "title": "Hi, I'm Caio Viana.",
+    "titlePrefix": "Hi, I'm",
+    "titleHighlight": "Caio Viana.",
+    "p1": "I study Software Engineering and build Full Stack applications. I served as tech lead on Cantinho das Cores, from interface to deploy.",
+    "p2": "On JS BOY, I am building a delivery management system for a family business.",
     "p3": "I like to understand the problem before choosing the technology and follow the solution path — from data modeling to the experience of the person using the product.",
+    "highlightFullStack": "Full Stack Development",
+    "highlightTechLead": "Technical Leadership",
+    "terminalCaption": "Technical snapshot",
+    "terminalStackLabel": "stack",
+    "terminalFocusLabel": "focus",
+    "terminalFocusValue": "UI → API → Deploy",
+    "terminalBaseLabel": "base",
+    "terminalEducationLabel": "degree",
+    "terminalEducationValue": "Software Engineering",
     "seo": {
       "title": "About — Caio Viana",
       "description": "Learn about Caio Viana's approach, background and work in software development."
     }
   },
   "projectsSection": {
-    "eyebrow": "02 / Projects",
-    "title": "Software grounded in real context.",
-    "description": "A selection of products, studies and solutions built from the problem through to the interface."
+    "eyebrow": "// PROJECTS",
+    "title": "Selected projects.",
+    "titlePrefix": "Selected",
+    "titleHighlight": "projects.",
+    "description": "Applications, platforms, and websites I have built.",
+    "carouselLabel": "Selected projects carousel",
+    "filteredBy": "Filter: {{tech}}",
+    "clearFilter": "Clear filter"
   },
   "experience": {
-    "eyebrow": "05 / Background",
-    "title": "Experience and education",
-    "subtitle": "A path being built through professional work, formal education and personal projects.",
+    "eyebrow": "// JOURNEY",
+    "title": "My journey",
+    "subtitle": "A timeline of my evolution as a software developer.",
+    "timelineLabel": "Professional and academic timeline",
     "current": "current",
     "ongoing": "in progress",
+    "tags": {
+      "education": "education",
+      "internship": "internship",
+      "graduation": "degree",
+      "work": "role"
+    },
     "role": {
       "ravTitle": "Systems Development Intern",
+      "ravShortTitle": "Systems Development · RAV",
       "ravPeriod": "May/2026",
       "ravDesc1": "Working on the evolution and maintenance of enterprise systems, understanding end-to-end flows across UI, APIs, external services, and databases.",
       "ravDesc2": "Working on the Fiber system, maintaining features and integrating data with Jarbis services.",
       "ravDesc3": "Investigating and fixing feature issues by analyzing business rules, HTTP requests, JSON responses, and persisted data.",
       "ravDesc4": "Developing with Groovy/Grails and Oracle, using Git and GitHub for version control.",
       "ravInternshipTitle": "School Internship (EEEP Marwin)",
+      "ravInternshipShort": "School internship · RAV",
       "ravInternshipPeriod": "Aug/2025 — Dec/2025"
     },
     "education": {
@@ -60,14 +89,17 @@
       "marwinDesc": "Technical training integrated with high school education, covering programming fundamentals and systems development."
     },
     "seo": {
-      "title": "Experience — Caio Viana",
+      "title": "Journey — Caio Viana",
       "description": "Professional experience at Rav Tecnologia and Software Engineering education of Caio Viana."
     }
   },
   "contact": {
-    "eyebrow": "06 / Contact",
-    "title": "Let's build something useful.",
-    "description": "Have an opportunity, project or want to talk about development? Let's connect.",
+    "eyebrow": "// CONTACT",
+    "title": "Let's talk?",
+    "titlePrefix": "Let's",
+    "titleHighlight": "talk?",
+    "description": "I'm open to projects, opportunities, and connections.",
+    "sendMessage": "Send a message",
     "seo": {
       "title": "Contact — Caio Viana",
       "description": "Get in touch with Caio Viana to discuss software development."

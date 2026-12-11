@@ -4,7 +4,7 @@
     "about": "Sobre mí",
     "projects": "Proyectos",
     "stack": "Stack",
-    "experience": "Experiencia",
+    "experience": "Trayectoria",
     "contact": "Contacto"
   },
   "actions": {
@@ -13,9 +13,11 @@
     "viewDocs": "Documentación",
     "exploreGithub": "Explorar GitHub",
     "downloadResume": "Descargar currículum",
+    "viewResume": "Ver currículum",
+    "backToProjects": "Volver a proyectos",
     "previousProject": "Proyecto anterior",
     "nextProject": "Proyecto siguiente",
-    "viewCase": "Ver detalles",
+    "viewCase": "Ver caso",
     "openJsBoy": "Abrir JS BOY"
   },
   "theme": {
@@ -68,8 +70,11 @@
   "projects": {
     "label": "Proyectos",
     "counter": "{{current}} de {{total}}",
+    "carouselCounter": "{{current}} de {{total}} proyectos",
     "problem": "Problema.",
     "contribution": "Mi rol.",
+    "whatIBuilt": "Qué construí",
+    "technicalDecisions": "Decisiones técnicas",
     "technologies": "Tecnologías"
   }
 }

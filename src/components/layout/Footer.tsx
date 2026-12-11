@@ -1,4 +1,4 @@
-import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
+import { FaGithub, FaInstagram, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
 import { Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +12,7 @@ export function Footer() {
   const FOOTER_LINKS = [
     { name: 'GitHub', href: SOCIAL_LINKS.github, icon: FaGithub },
     { name: 'LinkedIn', href: SOCIAL_LINKS.linkedin, icon: FaLinkedin },
+    { name: 'Instagram', href: SOCIAL_LINKS.instagram, icon: FaInstagram },
     {
       name: t('footer.emailLabel', { email: CONTACT_LINKS.email.label }),
       href: CONTACT_LINKS.email.href,

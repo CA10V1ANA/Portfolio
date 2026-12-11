@@ -48,9 +48,9 @@ function PortfolioSections() {
 
   return (
     <>
-      <Projects />
       <About />
       <Skills />
+      <Projects />
       <Experience />
       <Contact />
     </>

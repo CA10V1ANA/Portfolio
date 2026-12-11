@@ -4,8 +4,13 @@ import { ArrowUpRight } from 'lucide-react';
 import { PROJECT_I18N_MAP } from '@/data/projects';
 import type { Project } from '@/types';
 
+interface ProjectVisualProps {
+  project: Project;
+  variant?: 'card' | 'case';
+}
+
 // Add screenshots to src/data/projects.ts to replace these typographic covers.
-export function ProjectVisual({ project }: { project: Project }) {
+export function ProjectVisual({ project, variant = 'card' }: ProjectVisualProps) {
   const { t } = useTranslation('projects');
   const [failedSrc, setFailedSrc] = useState<string>();
   const screenshot = project.screenshots?.[0];
@@ -17,7 +22,7 @@ export function ProjectVisual({ project }: { project: Project }) {
         <img
           src={screenshot.src}
           alt={screenshot.alt}
-          loading="lazy"
+          loading={variant === 'case' ? 'eager' : 'lazy'}
           decoding="async"
           onError={() => setFailedSrc(screenshot.src)}
         />
@@ -26,7 +31,10 @@ export function ProjectVisual({ project }: { project: Project }) {
   }
 
   return (
-    <div className={`project-cover project-cover-${project.id}`} aria-hidden="true">
+    <div
+      className={`project-cover project-cover-${project.id} ${variant === 'case' ? 'is-case-cover' : ''}`}
+      aria-hidden="true"
+    >
       <div className="cover-top">
         <span>{project.technologies[0]}</span>
         <ArrowUpRight size={18} />

@@ -1,45 +1,178 @@
 {
   "jsBoy": {
-    "subtitle": "Enterprise Delivery Management",
+    "shortType": "Web application",
+    "subtitle": "Enterprise delivery management for a family business.",
     "category": "Real-world project · Full Stack",
+    "roleContext": "Real-world project · Full Stack & end-to-end architecture",
     "statusLabel": "In staging",
     "context": "Real-world project · Full Stack",
     "description": "Platform for managing a family delivery business, with client management, delivery agents, orders, pricing and operational tracking.",
     "problem": "Manual processes and decentralized information made it hard to track deliveries.",
-    "contribution": "Building the web application, API and database, with role-based authentication and ongoing evolution of the operational flow."
+    "contribution": "Building the web application, API and database, with role-based authentication and ongoing evolution of the operational flow.",
+    "builtIntro": "A complete web platform designed to organize daily operations for a family delivery business across clients, couriers, and management.",
+    "builtItems": [
+      {
+        "title": "Order workflow & multi-stop delivery tracking",
+        "description": "Centralized client, courier, pricing, and active delivery management replacing manual spreadsheets."
+      },
+      {
+        "title": "Role-based access & operational dashboard",
+        "description": "Dedicated views per user role bringing clarity and traceability to everyday operations."
+      }
+    ],
+    "decisionsIntro": "Full Stack architecture focused on data integrity, clear business rules, and continuous evolution.",
+    "decisionItems": [
+      {
+        "title": "Java 21 & Spring Boot API with Flyway",
+        "description": "Centralized backend business rules backed by PostgreSQL and versioned schema migrations."
+      },
+      {
+        "title": "Responsive React & TypeScript UI",
+        "description": "Typed operational forms and direct API integration reducing manual input mistakes."
+      }
+    ]
   },
   "sonhoDePudim": {
-    "subtitle": "Digital storefront & orders",
+    "shortType": "Institutional site",
+    "subtitle": "Digital storefront and ordering for an artisan bakery.",
     "category": "Client project · Artisan bakery",
+    "roleContext": "Client project · Front-end & continuous deployment",
     "statusLabel": "Published · Completed",
     "context": "Client project · Artisan bakery",
     "description": "Institutional website and digital storefront for the artisan bakery Sonho de Pudim, showcasing flavors and sizes, social proof, and integrated iFood and WhatsApp ordering.",
     "problem": "Bringing sizes, traditional and lactose-free options, and multiple ordering channels (iFood, events, wholesale, and direct support) together in a fast mobile experience.",
-    "contribution": "End-to-end development in Angular with Signals and SCSS, unified modal for orders and event quotes via WhatsApp, scroll animations, and Vercel deployment."
+    "contribution": "End-to-end development in Angular with Signals and SCSS, unified modal for orders and event quotes via WhatsApp, scroll animations, and Vercel deployment.",
+    "builtIntro": "A digital storefront crafted to highlight artisan flavors and shorten the path from discovery to order.",
+    "builtItems": [
+      {
+        "title": "Flavor catalog, sizes & lactose-free options",
+        "description": "Clear presentation of available formats, brand story, and social proof optimized for mobile shoppers."
+      },
+      {
+        "title": "Unified WhatsApp & iFood ordering modal",
+        "description": "Direct flow for orders, events, and wholesale with structured pre-filled WhatsApp messages."
+      }
+    ],
+    "decisionsIntro": "Lightweight front-end focused on mobile readability, fast load times, and simple upkeep.",
+    "decisionItems": [
+      {
+        "title": "Angular 22 with Signals & modular SCSS",
+        "description": "Lean reactive state for flavor and size selection paired with custom visual styling."
+      },
+      {
+        "title": "Mobile-first experience deployed on Vercel",
+        "description": "Subtle scroll reveals, crisp performance, and continuous deployment for quick menu updates."
+      }
+    ]
   },
   "mdFilms": {
-    "subtitle": "Audiovisual portfolio & quotes",
+    "shortType": "Portfolio",
+    "subtitle": "Audiovisual portfolio and custom quote builder.",
     "category": "Client project · Audiovisual",
+    "roleContext": "Client project · Front-end, interactive flows & deploy",
     "statusLabel": "In development · Published",
     "context": "Client project · Audiovisual",
     "description": "Portfolio and package catalog for audiovisual professional Madu Reis, combining filterable work, event coverage packages, and a custom quote builder sent to WhatsApp.",
     "problem": "Presenting wedding and event photo/film packages while letting clients customize hours, crew, and deliverables without friction.",
-    "contribution": "Built in Angular 22 with routing, filterable gallery, multi-step custom package modal, automated WhatsApp quote builder, rule tests, and Vercel deployment."
+    "contribution": "Built in Angular 22 with routing, filterable gallery, multi-step custom package modal, automated WhatsApp quote builder, rule tests, and Vercel deployment.",
+    "builtIntro": "An audiovisual portfolio pairing editorial work showcases with an interactive custom package builder.",
+    "builtItems": [
+      {
+        "title": "Filterable gallery & event coverage catalog",
+        "description": "Structured showcase of photo and film services with intuitive category filtering."
+      },
+      {
+        "title": "Multi-step WhatsApp quote builder",
+        "description": "Guided selection of hours, crew, and deliverables that compiles a ready-to-send summary."
+      }
+    ],
+    "decisionsIntro": "Angular architecture built around predictable pricing rules and frictionless inquiry flows.",
+    "decisionItems": [
+      {
+        "title": "Angular 22 with routing & tested quote rules",
+        "description": "Clear separation between UI and package calculation logic to keep quotes consistent."
+      },
+      {
+        "title": "Responsive flow & Vercel deployment",
+        "description": "Smooth navigation between showcase and packages tailored for social-media visitors."
+      }
+    ]
   },
   "ifMake": {
-    "subtitle": "Social Media Portfolio",
+    "shortType": "Portfolio",
+    "subtitle": "Digital audiovisual portfolio and creative positioning.",
     "category": "Client project",
+    "roleContext": "Client project · Front-end & launch",
     "statusLabel": "Published",
     "context": "Client project",
-    "description": "Website to showcase the services, work and professional positioning of a social media client."
+    "description": "Website built to showcase the services, selected work, and professional positioning of IF Videomaker in a direct, responsive experience.",
+    "problem": "Centralizing portfolio highlights, services, and professional contact into a fast, easy-to-share web presence.",
+    "contribution": "Full responsive interface built with React, TypeScript, Vite, and Tailwind CSS, published on Vercel.",
+    "builtIntro": "A focused professional showcase putting visual storytelling first and making client inquiries effortless.",
+    "builtItems": [
+      {
+        "title": "Service overview & selected work showcase",
+        "description": "Clean visual hierarchy highlighting productions and brand positioning."
+      },
+      {
+        "title": "Direct mobile-ready contact flow",
+        "description": "Clear calls to action and streamlined navigation for mobile visitors."
+      }
+    ],
+    "decisionsIntro": "Lean React and TypeScript stack chosen for speed, crisp styling, and easy maintenance.",
+    "decisionItems": [
+      {
+        "title": "React, TypeScript & Vite",
+        "description": "Modular components and optimized bundle delivery for fast loading on mobile networks."
+      },
+      {
+        "title": "Responsive styling with Tailwind CSS",
+        "description": "Consistent typography, accessible contrast, and smooth adaptation across viewports."
+      }
+    ]
+  },
+  "cantinhoDasCores": {
+    "shortType": "Educational platform",
+    "subtitle": "Accessible educational activities for autistic children.",
+    "category": "Extension project · Accessibility",
+    "roleContext": "Extension project · Tech Lead & Full Stack",
+    "statusLabel": "Published",
+    "context": "Extension project · Tech Lead & Full Stack",
+    "description": "Interactive learning platform built with accessibility, inclusion, and autonomy in mind for autistic children, featuring the mascot Nuvi and a pedagogical dashboard for parents and educators.",
+    "problem": "Providing playful, predictable, sensory-friendly learning activities paired with structured pedagogical tracking for autistic children, educators, and families.",
+    "contribution": "Served as tech lead and Full Stack developer, guiding architecture, the React + Vite interface, Python + FastAPI + SQLite backend, and accessibility controls all the way to deployment.",
+    "builtIntro": "An interactive learning platform accompanied by mascot Nuvi, designed around accessibility, inclusion, and autonomy in the context of autism.",
+    "builtItems": [
+      {
+        "title": "Calm Mode, narration, enlarged font & audio controls",
+        "description": "A welcoming, customizable experience with speech synthesis, font scaling, high contrast, and sound controls respecting diverse sensory sensitivities."
+      },
+      {
+        "title": "Pedagogical report with PDF export",
+        "description": "Structured tracking of completed activities and progress by age level, ready to review and share with educators and caregivers."
+      }
+    ],
+    "decisionsIntro": "Full Stack engineering focused on performance, accessibility, and a calm, safe experience for children, educators, and families.",
+    "decisionItems": [
+      {
+        "title": "Architecture",
+        "description": "React and Vite front-end connected to a Python/FastAPI and SQLite API with JWT auth and transparent local fallback."
+      },
+      {
+        "title": "Accessibility",
+        "description": "Clear interface, predictable navigation, adequate contrast, Calm Mode, and voice-assisted communication."
+      }
+    ]
   },
   "gymflow": {
+    "shortType": "Web system",
     "subtitle": "Gym management system",
     "category": "Full Stack project",
     "statusLabel": "Project",
     "description": "Gym management system with students, enrollments, workout plans and finances."
   },
   "codementorIa": {
+    "shortType": "Study project",
     "subtitle": "Academic programming chat",
     "category": "Study project",
     "statusLabel": "Project",

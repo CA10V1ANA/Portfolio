@@ -1,41 +1,66 @@
 import { useEffect } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  FileText,
+  Headphones,
+  Layers,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { PROJECTS, PROJECT_I18N_MAP } from '@/data/projects';
+import { CATALOG_PROJECTS, PROJECTS, PROJECT_I18N_MAP } from '@/data/projects';
 import { PROJECT_PATH } from '@/lib/constants';
 import { ProjectVisual } from '@/components/shared/ProjectVisual';
 
-const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured).slice(0, 4);
+interface CasePoint {
+  title: string;
+  description: string;
+}
+
+function splitTitleAccent(title: string): { prefix: string; accent: string } {
+  const parts = title.trim().split(/\s+/);
+  if (parts.length <= 1) return { prefix: '', accent: title };
+  const accent = parts.pop() ?? '';
+  return { prefix: parts.join(' '), accent };
+}
 
 export function ProjectPage() {
   const { slug } = useParams();
-  const projects = FEATURED_PROJECTS;
+  const projects = CATALOG_PROJECTS;
   const navigate = useNavigate();
-  const index = projects.findIndex((project) => project.id === slug);
-  const project = projects[index];
+  const catalogIndex = projects.findIndex((item) => item.id === slug);
+  const project =
+    catalogIndex >= 0 ? projects[catalogIndex] : PROJECTS.find((item) => item.id === slug);
   const { t: tc } = useTranslation('common');
   const { t: tp } = useTranslation('projects');
 
   useEffect(() => {
-    if (index < 0) return;
+    if (catalogIndex < 0) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       const target = event.target as HTMLElement;
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable)
         return;
       if (event.key === 'ArrowLeft')
-        navigate(PROJECT_PATH(projects[(index - 1 + projects.length) % projects.length]));
+        navigate(PROJECT_PATH(projects[(catalogIndex - 1 + projects.length) % projects.length]));
       if (event.key === 'ArrowRight')
-        navigate(PROJECT_PATH(projects[(index + 1) % projects.length]));
+        navigate(PROJECT_PATH(projects[(catalogIndex + 1) % projects.length]));
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [index, navigate, projects]);
+  }, [catalogIndex, navigate, projects]);
 
   if (!project) {
     return (
       <section className="section-container page-section" aria-labelledby="missing-project-title">
+        <Link className="case-back-link mb-8" to="/#projects">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          {tc('actions.backToProjects')}
+        </Link>
         <p className="eyebrow">{tc('projects.label')}</p>
         <h1 id="missing-project-title" className="page-title">
           {tc('error.projectNotFound')}
@@ -48,100 +73,245 @@ export function ProjectPage() {
   }
 
   const i18nKey = PROJECT_I18N_MAP[project.id] ?? project.id;
-  const previous = projects[(index - 1 + projects.length) % projects.length];
-  const next = projects[(index + 1) % projects.length];
+  const hasCatalogNav = catalogIndex >= 0;
+  const previous = hasCatalogNav
+    ? projects[(catalogIndex - 1 + projects.length) % projects.length]
+    : undefined;
+  const next = hasCatalogNav ? projects[(catalogIndex + 1) % projects.length] : undefined;
+
+  const { prefix: titlePrefix, accent: titleAccent } = splitTitleAccent(project.title);
+  const roleContext = tp(`${i18nKey}.roleContext`, {
+    defaultValue: tp(`${i18nKey}.context`, { defaultValue: tp(`${i18nKey}.category`) }),
+  });
+  const builtIntro = tp(`${i18nKey}.builtIntro`, {
+    defaultValue: tp(`${i18nKey}.description`),
+  });
+  const decisionsIntro = tp(`${i18nKey}.decisionsIntro`, {
+    defaultValue: tp(`${i18nKey}.contribution`, { defaultValue: tp(`${i18nKey}.description`) }),
+  });
+
+  const builtItemsRaw = tp(`${i18nKey}.builtItems`, {
+    returnObjects: true,
+    defaultValue: [],
+  });
+  const decisionItemsRaw = tp(`${i18nKey}.decisionItems`, {
+    returnObjects: true,
+    defaultValue: [],
+  });
+
+  const builtItems: CasePoint[] = Array.isArray(builtItemsRaw) ? builtItemsRaw : [];
+  const decisionItems: CasePoint[] = Array.isArray(decisionItemsRaw) ? decisionItemsRaw : [];
+  const problem = tp(`${i18nKey}.problem`, { defaultValue: '' });
+
+  const builtIcons = [Headphones, FileText];
+  const decisionIcons = [Layers, SlidersHorizontal];
 
   return (
     <section className="section-container page-section" aria-labelledby="project-title">
       <div className="case-shell">
         <div className="project-toolbar">
-          <div className="flex items-center gap-4">
-            <p className="eyebrow">
-              {tc('projects.label')} /{' '}
-              {tc('projects.counter', {
-                current: String(index + 1).padStart(2, '0'),
-                total: String(projects.length).padStart(2, '0'),
-              })}
-            </p>
-            <nav className="project-pager" aria-label={tc('a11y.projectNav')}>
-              <Link
-                to={PROJECT_PATH(previous)}
-                aria-label={tc('actions.previousProject')}
-                title={previous.title}
-              >
-                <ChevronLeft aria-hidden="true" />
-              </Link>
-              <Link
-                to={PROJECT_PATH(next)}
-                aria-label={tc('actions.nextProject')}
-                title={next.title}
-              >
-                <ChevronRight aria-hidden="true" />
-              </Link>
-            </nav>
+          <Link className="case-back-link" to="/#projects">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            {tc('actions.backToProjects')}
+          </Link>
+
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <span className="status-chip">
+              <span aria-hidden="true" />
+              {tp(`${i18nKey}.statusLabel`)}
+            </span>
+
+            {hasCatalogNav && previous && next && (
+              <div className="flex items-center gap-3">
+                <p className="font-mono text-xs text-muted-foreground">
+                  {tc('projects.counter', {
+                    current: String(catalogIndex + 1).padStart(2, '0'),
+                    total: String(projects.length).padStart(2, '0'),
+                  })}
+                </p>
+                <nav className="project-pager" aria-label={tc('a11y.projectNav')}>
+                  <Link
+                    to={PROJECT_PATH(previous)}
+                    aria-label={tc('actions.previousProject')}
+                    title={previous.title}
+                  >
+                    <ChevronLeft aria-hidden="true" />
+                  </Link>
+                  <Link
+                    to={PROJECT_PATH(next)}
+                    aria-label={tc('actions.nextProject')}
+                    title={next.title}
+                  >
+                    <ChevronRight aria-hidden="true" />
+                  </Link>
+                </nav>
+              </div>
+            )}
           </div>
-          <span className="status-chip">
-            <span aria-hidden="true" />
-            {tp(`${i18nKey}.statusLabel`)}
-          </span>
         </div>
-        <div className="case-grid">
-          <div>
-            <p className="eyebrow">
-              {tp(`${i18nKey}.context`, { defaultValue: tp(`${i18nKey}.category`) })}
-            </p>
-            <h1 id="project-title" className="page-title">
-              {project.title}
+
+        <div className="case-hero-grid">
+          <div className="order-1">
+            <h1 id="project-title" className="case-hero-title">
+              {titlePrefix ? (
+                <>
+                  {titlePrefix}{' '}
+                  <span>
+                    {titleAccent}
+                    {titleAccent.endsWith('.') ? '' : '.'}
+                  </span>
+                </>
+              ) : (
+                <span>{titleAccent}.</span>
+              )}
             </h1>
-            <p className="mt-3 text-xl text-accent">{tp(`${i18nKey}.subtitle`)}</p>
-            <p className="mt-8 max-w-2xl text-lg leading-8 text-muted-foreground">
-              {tp(`${i18nKey}.description`)}
+
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+              {tp(`${i18nKey}.subtitle`)}
             </p>
-            {tp(`${i18nKey}.problem`, { defaultValue: '' }) && (
-              <p className="mt-7 max-w-2xl leading-7 text-muted-foreground">
-                <strong className="text-foreground">{tc('projects.problem')} </strong>
-                {tp(`${i18nKey}.problem`)}
-              </p>
-            )}
-            {tp(`${i18nKey}.contribution`, { defaultValue: '' }) && (
-              <p className="mt-5 max-w-2xl leading-7 text-muted-foreground">
-                <strong className="text-foreground">{tc('projects.contribution')} </strong>
-                {tp(`${i18nKey}.contribution`)}
-              </p>
-            )}
-            <h2 className="mt-10 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-              {tc('projects.technologies')}
-            </h2>
-            <ul
-              className="mt-4 flex flex-wrap gap-2"
-              aria-label={tc('a11y.techOf', { name: project.title })}
-            >
-              {project.technologies.map((technology) => (
-                <li className="tech-chip" key={technology}>
-                  {technology}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10 flex flex-wrap gap-x-7 gap-y-4">
+
+            <p className="mt-6 border-l-2 border-accent pl-3.5 font-mono text-xs leading-relaxed text-muted-foreground sm:text-[0.8125rem]">
+              {roleContext}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               {project.demoUrl && (
-                <a className="text-link" href={project.demoUrl} target="_blank" rel="noreferrer">
-                  {tc('actions.viewProject')} <ArrowUpRight size={16} aria-hidden="true" />
+                <a
+                  className="action-primary rounded-full px-6 py-3"
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {tc('actions.viewProject')}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}
               {project.githubUrl && (
-                <a className="text-link" href={project.githubUrl} target="_blank" rel="noreferrer">
-                  {tc('actions.viewCode')} <ArrowUpRight size={16} aria-hidden="true" />
+                <a
+                  className={
+                    project.demoUrl
+                      ? 'action-secondary rounded-full px-6 py-3'
+                      : 'action-primary rounded-full px-6 py-3'
+                  }
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {tc('actions.viewCode')}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}
               {project.docsUrl && (
-                <a className="text-link" href={project.docsUrl} target="_blank" rel="noreferrer">
-                  {tc('actions.viewDocs')} <ArrowUpRight size={16} aria-hidden="true" />
+                <a
+                  className="action-secondary rounded-full px-6 py-3"
+                  href={project.docsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {tc('actions.viewDocs')}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}
             </div>
           </div>
-          <div className="case-visual">
-            <ProjectVisual project={project} />
+
+          <div className="case-preview-wrap order-2">
+            <div className="case-preview-frame">
+              <div className="case-preview-chrome" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-border" />
+                <span className="h-2.5 w-2.5 rounded-full bg-border" />
+                <span className="h-2.5 w-2.5 rounded-full bg-border" />
+                <span className="ml-auto font-mono text-[0.65rem] text-muted-foreground">
+                  {project.id}
+                </span>
+              </div>
+              <ProjectVisual project={project} variant="case" />
+            </div>
+          </div>
+        </div>
+
+        <div className="case-columns">
+          <div className="case-column">
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              {tc('projects.whatIBuilt')}
+            </h2>
+            <p className="mt-4 text-base leading-7 text-muted-foreground">{builtIntro}</p>
+
+            {builtItems.length > 0 && (
+              <ul className="mt-7 space-y-5">
+                {builtItems.map((item, idx) => {
+                  const Icon = builtIcons[idx % builtIcons.length];
+                  return (
+                    <li key={item.title} className="flex items-start gap-4">
+                      <span className="case-point-icon" aria-hidden="true">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-semibold text-foreground sm:text-base">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                          {item.description}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+
+            {problem && (
+              <p className="mt-7 rounded-lg border border-border bg-card/70 p-4 text-sm leading-6 text-muted-foreground">
+                <strong className="text-foreground">{tc('projects.problem')} </strong>
+                {problem}
+              </p>
+            )}
+          </div>
+
+          <div className="case-column case-column-right">
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              {tc('projects.technicalDecisions')}
+            </h2>
+            <p className="mt-4 text-base leading-7 text-muted-foreground">{decisionsIntro}</p>
+
+            {decisionItems.length > 0 && (
+              <ul className="mt-7 space-y-5">
+                {decisionItems.map((item, idx) => {
+                  const Icon = decisionIcons[idx % decisionIcons.length];
+                  return (
+                    <li key={item.title} className="flex items-start gap-4">
+                      <span className="case-point-icon" aria-hidden="true">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-semibold text-foreground sm:text-base">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                          {item.description}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+
+            <div className="mt-8">
+              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                {tc('projects.technologies')}
+              </h3>
+              <ul
+                className="mt-3.5 flex flex-wrap gap-2"
+                aria-label={tc('a11y.techOf', { name: project.title })}
+              >
+                {project.technologies.map((technology) => (
+                  <li className="tech-chip" key={technology}>
+                    {technology}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

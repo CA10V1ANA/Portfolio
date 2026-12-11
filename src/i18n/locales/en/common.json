@@ -4,7 +4,7 @@
     "about": "About",
     "projects": "Projects",
     "stack": "Stack",
-    "experience": "Experience",
+    "experience": "Journey",
     "contact": "Contact"
   },
   "actions": {
@@ -13,9 +13,11 @@
     "viewDocs": "Documentation",
     "exploreGithub": "Explore GitHub",
     "downloadResume": "Download resume",
+    "viewResume": "View resume",
+    "backToProjects": "Back to projects",
     "previousProject": "Previous project",
     "nextProject": "Next project",
-    "viewCase": "View details",
+    "viewCase": "View case",
     "openJsBoy": "Open JS BOY"
   },
   "theme": {
@@ -68,8 +70,11 @@
   "projects": {
     "label": "Projects",
     "counter": "{{current}} of {{total}}",
+    "carouselCounter": "{{current}} of {{total}} projects",
     "problem": "Problem.",
     "contribution": "My role.",
+    "whatIBuilt": "What I built",
+    "technicalDecisions": "Technical decisions",
     "technologies": "Technologies"
   }
 }

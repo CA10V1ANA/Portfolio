@@ -11,6 +11,7 @@ export const PERSONAL_INFO = {
 export const SOCIAL_LINKS = {
   github: 'https://github.com/CA10V1ANA',
   linkedin: 'https://www.linkedin.com/in/caio-viana-898811312',
+  instagram: 'https://www.instagram.com/caioviana.dev/',
 };
 
 export const CONTACT_LINKS = {
@@ -31,9 +32,9 @@ export const GITHUB_USERNAME = 'CA10V1ANA';
  */
 export const NAV_PATHS = [
   { key: 'home', path: '/', section: 'hero' },
-  { key: 'projects', path: '/#projects', section: 'projects' },
   { key: 'about', path: '/#about', section: 'about' },
   { key: 'stack', path: '/#skills', section: 'skills' },
+  { key: 'projects', path: '/#projects', section: 'projects' },
   { key: 'experience', path: '/#experience', section: 'experience' },
   { key: 'contact', path: '/#contact', section: 'contact' },
 ] as const;

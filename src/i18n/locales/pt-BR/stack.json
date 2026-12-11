@@ -1,5 +1,5 @@
 {
-  "eyebrow": "04 / Ecossistema técnico",
+  "eyebrow": "// STACK",
   "title": "Stack Branch Orbit",
   "introduction": "Tecnologias organizadas por camada. Cada branch parte da integração Full Stack e retorna à main.",
   "mainBranch": "Branch principal: main, integração Full Stack",
@@ -7,6 +7,11 @@
   "branchSelector": "Selecionar branch técnica",
   "technologySelector": "Tecnologias da branch",
   "head": "HEAD",
+  "relatedProjects": {
+    "title": "Projetos com {{tech}}",
+    "viewInCarousel": "Ver no carrossel",
+    "empty": "Nenhum projeto público vinculado no catálogo para {{tech}} por enquanto. A tecnologia segue ativa na minha prática e estudos."
+  },
   "seo": {
     "title": "Stack — Caio Viana",
     "description": "Tecnologias de frontend, backend, dados, ferramentas e testes usadas por Caio Viana."
